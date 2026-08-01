@@ -145,6 +145,18 @@ verify_no_dynamic_dependency_contamination() {
   done_step "check dynamic dependency contamination"
 }
 
+verify_libxvid_encoder() {
+  step "Check libxvid encoder"
+
+  if ! "$PREFIX/bin/ffmpeg" -hide_banner -encoders | grep -qw libxvid; then
+    fail_step "ffmpeg was built without a libxvid encoder"
+    exit 1
+  fi
+
+  say "libxvid: PASS"
+  done_step "check libxvid encoder"
+}
+
 print_verification_summary() {
   stage "Static suite verification summary"
 
@@ -155,6 +167,7 @@ print_verification_summary() {
   printf "  %-28s PASS\n" "ffmpeg binaries"
   printf "  %-28s PASS\n" "ffmpeg versions"
   printf "  %-28s PASS\n" "dynamic dependency check"
+  printf "  %-28s PASS\n" "libxvid encoder"
 }
 
 stage "Stage 4: Verifying static suite"
@@ -169,6 +182,7 @@ verify_ffmpeg_binaries_exist
 verify_ffmpeg_versions
 verify_otool_available
 verify_no_dynamic_dependency_contamination
+verify_libxvid_encoder
 print_verification_summary
 
 stage "Static suite verification passed"

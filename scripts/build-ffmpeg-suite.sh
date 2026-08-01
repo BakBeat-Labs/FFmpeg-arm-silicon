@@ -31,6 +31,9 @@ REQUIRED_PKG_PAIRS=(
   "opus:opus"
   "vorbis:vorbis"
   "libmp3lame:mp3lame"
+  # xvidcore has no pkg-config file (see build-deps/xvidcore.sh), so it's
+  # intentionally not listed here. FFmpeg's own configure detects it via
+  # check_lib against xvid.h / libxvidcore.a instead of pkg-config.
   "libwebp:libwebp"
   "openjpeg:libopenjp2"
   "theora:theora"
@@ -214,6 +217,7 @@ configure_ffmpeg() {
       --enable-libfribidi \
       --enable-libass \
       --enable-libmp3lame \
+      --enable-libxvid \
       --enable-libwebp \
       --enable-libopenjpeg \
       --enable-libtheora \

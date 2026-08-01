@@ -33,6 +33,14 @@ echo "===== encoder checks ====="
 "$PREFIX/bin/ffmpeg" -hide_banner -encoders | grep -E 'libx264|libmp3lame|libtheora|libtwolame|libvpx' || true
 echo
 
+echo "===== libxvid check ====="
+if ! "$PREFIX/bin/ffmpeg" -hide_banner -encoders | grep -qw libxvid; then
+  echo "ERROR: ffmpeg was built without a libxvid encoder"
+  exit 1
+fi
+"$PREFIX/bin/ffmpeg" -hide_banner -encoders | grep -w libxvid
+echo
+
 echo "===== filter checks ====="
 "$PREFIX/bin/ffmpeg" -hide_banner -filters | grep subtitles || true
 echo

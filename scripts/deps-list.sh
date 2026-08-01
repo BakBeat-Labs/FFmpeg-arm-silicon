@@ -115,6 +115,7 @@ DEPS_ORDER_VIDEO=(
   x265
   libvpx
   libtheora
+  xvidcore
 )
 
 # Subtitle chain
